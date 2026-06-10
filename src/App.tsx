@@ -125,7 +125,7 @@ export default function App() {
       setLastAnswerWasCorrect(false);
       setIsSolved(true);
       setMascotExpression('incorrect');
-      setMascotMessage(`Oops! You guessed "${selectedOption}", but the correct letter is "${currentRiddle.answer}"! It is okay, you can learn and try the next riddle! 🦉💖`);
+      setMascotMessage(`Oops! You guessed "${selectedOption.toLowerCase()}", but the correct letter is "${currentRiddle.answer.toLowerCase()}"! It is okay, you can learn and try the next riddle! 🦉💖`);
       setTimeout(() => setWrongAnswerTrigger(false), 800);
     }
   };
@@ -140,9 +140,9 @@ export default function App() {
     setMascotExpression('correct');
 
     const encouragement = [
-      `HOORAY! You got it! The correct answer is "${currentRiddle.answer}"! You are a superstar! ⭐ 🎉`,
-      `Incredible brainpower! It is indeed a "${currentRiddle.answer}"! Ready for the next one? 🥳`,
-      `Gold star of the day! 🌟 "${currentRiddle.answer}" is 100% correct!`
+      `HOORAY! You got it! The correct answer is "${currentRiddle.answer.toLowerCase()}"! You are a superstar! ⭐ 🎉`,
+      `Incredible brainpower! It is indeed a "${currentRiddle.answer.toLowerCase()}"! Ready for the next one? 🥳`,
+      `Gold star of the day! 🌟 "${currentRiddle.answer.toLowerCase()}" is 100% correct!`
     ];
     setMascotMessage(encouragement[Math.floor(Math.random() * encouragement.length)]);
 
@@ -367,7 +367,7 @@ export default function App() {
                         <span className="text-[10px] font-mono text-gray-400 font-extrabold uppercase select-none">
                           LETTER
                         </span>
-                        <span className="text-4xl md:text-5xl my-1">{opt}</span>
+                        <span className="text-4xl md:text-5xl my-1">{opt.toLowerCase()}</span>
                       </motion.button>
                     ))}
                   </div>
@@ -412,7 +412,7 @@ export default function App() {
                     </h3>
                     
                     <p className="text-xs font-mono font-black text-[#1A1A1A] bg-[#FFDE59] border-2 border-[#1A1A1A] px-3.5 py-1 rounded-lg inline-block mb-5 shadow-[2px_2px_0px_0px_#1A1A1A] uppercase">
-                      The correct answer is: <span className="bg-[#8C52FF] text-white px-2 py-0.5 rounded font-black text-sm">{currentRiddle.answer}</span>
+                      The correct answer is: <span className="bg-[#8C52FF] text-white px-2 py-0.5 rounded font-black text-sm">{currentRiddle.answer.toLowerCase()}</span>
                     </p>
                   </>
                 )}
@@ -463,7 +463,7 @@ export default function App() {
               id="next-navigation-btn"
               className="bg-white hover:bg-gray-50 border-3 border-[#1A1A1A] text-[#1A1A1A] font-display font-black text-xs py-2 px-4 rounded-xl cursor-pointer shadow-[2px_2px_0px_0px_#1A1A1A] hover:translate-x-[1px] hover:translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] transition-all flex items-center gap-1"
             >
-              <span>Skip ▶</span>
+              <span>Next ▶</span>
             </button>
           </div>
 

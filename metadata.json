@@ -1,0 +1,6 @@
+{
+  "name": "Kids Riddle Quest",
+  "description": "An interactive, beautifully animated riddle adventure game designed for young students to practice reading, spelling, and logic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
